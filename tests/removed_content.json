@@ -1,0 +1,30 @@
+{
+ "selftest": "removed term selftest",
+ "words": [
+  "031382c1f69129e64088",
+  "0aa99e39ee4a78d4ab68",
+  "35da52e03109190fb247",
+  "4d93dddb39519a936e8c",
+  "693a8eac7471d9241b42",
+  "7358bd4ec877e1b62239",
+  "79afcbc3d001a7fa6268",
+  "8b64d09d9a7290a38765",
+  "9cd14091471eaca1c6e8",
+  "ee4d6362554c864078d6"
+ ],
+ "fragments": {
+  "5": [
+   "7358bd4ec877e1b62239"
+  ],
+  "6": [
+   "a2f2af56fd7975b46127"
+  ],
+  "14": [
+   "15731e9170882d4f5260"
+  ]
+ },
+ "files": [
+  "253becb8ed88b53a0bb9b89e812afff1c436be9f7dba345a18affada27b3d02d",
+  "5a7c70258bf66a88185d5a11df2878d86589e256ac34a13510b84be543b3bf98"
+ ]
+}

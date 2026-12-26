@@ -108,12 +108,19 @@
     }
   }
 
+  const NARROW_PLOT = 560;
+
+  // Fewer date labels on narrow plots so they never overlap
+  function dateTickCount(plotW) {
+    return plotW < 230 ? 2 : plotW < 380 ? 3 : plotW < NARROW_PLOT ? 4 : 6;
+  }
+
   function drawDateTicks(ctx, rows, pad, plotW, height) {
     if (!rows.length) return;
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillStyle = "#8ca0bf";
     ctx.textBaseline = "top";
-    const tickCount = plotW < 230 ? 2 : plotW < 380 ? 3 : plotW < 560 ? 4 : 6;
+    const tickCount = dateTickCount(plotW);
     const labelOffset = pad.bottom <= 22 ? 5 : 8;
     for (let i = 0; i < tickCount; i++) {
       const frac = tickCount === 1 ? 0 : i / (tickCount - 1);
@@ -347,7 +354,7 @@
     ctx.fillStyle = "#8ca0bf";
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    ctx.fillText("VOL MAX " + fmtCompact(maxV), pad.left + 6, volTop - 2);
+    ctx.fillText("VOL MAX " + fmtCompact(maxV), pad.left + 6, volTop - (plotW < NARROW_PLOT ? volGap - 2 : 2));
 
     // Subtle area fill under Close price
     const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + priceH);
@@ -542,6 +549,8 @@
     const { ctx, width, height } = setupCanvas(canvas);
     const pad = { top: 20, right: 20, bottom: 30, left: 68 };
     const plotW = width - pad.left - pad.right;
+    const narrow = plotW < NARROW_PLOT;
+    if (narrow) pad.top = 38; // room for the baseline label above the plot
     const plotH = height - pad.top - pad.bottom;
 
     const visibleSeries = sb.series.filter((s) => state.activeBenchmarks[s.id]);
@@ -562,7 +571,7 @@
     ctx.font = "11px ui-monospace, Menlo, Consolas, monospace";
     ctx.fillStyle = "#8ca0bf";
     ctx.textBaseline = "top";
-    const xTicks = 5;
+    const xTicks = dateTickCount(plotW) - 1;
     for (let i = 0; i <= xTicks; i++) {
       const idx = Math.round((i / xTicks) * (dates.length - 1));
       ctx.textAlign = i === 0 ? "left" : i === xTicks ? "right" : "center";
@@ -584,7 +593,7 @@
     ctx.fillStyle = "#6ee7b7";
     ctx.textAlign = "right";
     ctx.textBaseline = "bottom";
-    ctx.fillText("OVERALL SYNTH-EQ NAIVE RMSE: $" + overallPersist.toFixed(2), pad.left + plotW - 6, baseY - 5);
+    ctx.fillText("OVERALL SYNTH-EQ NAIVE RMSE: $" + overallPersist.toFixed(2), pad.left + plotW - (narrow ? 0 : 6), narrow ? 22 : baseY - 5);
 
     const colors = { persistence: "#10B981", ema20_lag: "#38BDF8" };
     sb.series.forEach(function (ser) {

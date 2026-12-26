@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none">
   <defs>
-    <!-- Foundation Obsidian & Quantitative Studio Lighting (Portfolio V3) -->
+    <!-- Foundation Obsidian & Quantitative Studio Lighting -->
     <linearGradient id="bgBase" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0A0C10" />
       <stop offset="52%" stop-color="#101113" />

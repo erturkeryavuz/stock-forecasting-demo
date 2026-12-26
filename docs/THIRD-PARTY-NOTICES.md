@@ -17,3 +17,6 @@ This static portfolio showcase (`docs/`) is an independent educational research 
 
 - The original Python/Keras engineering codebase, historical market dataset, legacy `.keras` archives, and TensorBoard logs remain **private** and are not redistributed in this public repository.
 - Any archival conclusions referenced in prose (e.g., that historically logged LSTM checkpoints did not beat the naive persistence baseline) belong strictly to the original private research record and were **not** computed on `SYNTH-EQ`.
+
+## 4. Licence Status
+No open-source licence is granted for this repository; all rights reserved.

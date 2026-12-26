@@ -437,7 +437,7 @@ def build_payload(enriched: List[Dict[str, object]]) -> Dict[str, object]:
             "key_findings": [
                 "Four historical Keras LSTM / Attention-LSTM training runs were logged locally during original academic development.",
                 "None of the historically logged LSTM checkpoints outperformed the trivial naive persistence baseline (y[t] = y[t-1]) on held-out validation.",
-                "Phase A hardening in the private engineering codebase replaced full-dataset MinMaxScaler with leak-free TrainOnlyMinMaxScaler, replaced anonymous Lambda layers with serializable custom Keras layers, and blocked unsafe .keras archive loading via static ZIP/JSON inspection.",
+                "A later revision of the private engineering codebase replaced full-dataset MinMaxScaler with leak-free TrainOnlyMinMaxScaler, replaced anonymous Lambda layers with serializable custom Keras layers, and blocked unsafe .keras archive loading via static ZIP/JSON inspection.",
                 "Fresh TensorFlow/Keras retraining under the leak-free protocol remains UNRUN locally; no trained synthetic model or real market dataset is bundled in this public demo.",
             ],
         },

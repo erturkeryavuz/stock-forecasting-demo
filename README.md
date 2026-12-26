@@ -2,11 +2,15 @@
 
 [![Stock Forecasting — Equity Time-Series Analytics and Forecasting Research](media/stock-forecasting-readme-hero.png)](https://erturkeryavuz.github.io/stock-forecasting-demo/)
 
-**Stock Forecasting** is a quantitative equity time-series analytics and forecasting research project built with Python and Keras. It combines technical indicator computation, leak-free chronological validation, persistence benchmarking, and Attention-LSTM sequence modeling to evaluate whether recurrent neural networks improve next-step equity price forecasting over simple baselines.
+## In 30 Seconds
 
-This public repository provides an interactive browser preview running offline on a self-contained synthetic daily equity series (`SYNTH-EQ`), allowing visitors to explore the charts, indicators, validation baselines, threshold rule sandbox, and architecture without running Python or redistributing third-party market data.
+- **Problem:** A price forecast can look accurate on a chart and still be worse than simply repeating yesterday's price.
+- **What it does:** Compares simple forecasts on a time-ordered validation split and shows the indicators, errors, and method behind the result.
+- **What I built:** The original Python/Keras research code with LSTM and Attention-LSTM models and leak-free preprocessing (private repository), plus the synthetic data generator, browser preview, and guided tutorial in this repository.
+- **Evidence:** **None of the logged LSTM or Attention-LSTM runs beat the naive baseline** on real historical data. On the synthetic series shown here, the naive forecast has an error of $5.83 (RMSE), against $14.65 for a lagged 20-day average.
+- **Main limit:** All public prices are synthetic and no neural network runs in the preview. The models have not been retrained since the preprocessing was corrected.
 
-**Live Interactive Demo:** [https://erturkeryavuz.github.io/stock-forecasting-demo/](https://erturkeryavuz.github.io/stock-forecasting-demo/)
+**Live demo:** [https://erturkeryavuz.github.io/stock-forecasting-demo/](https://erturkeryavuz.github.io/stock-forecasting-demo/)
 
 ## Core Capabilities
 
@@ -24,7 +28,7 @@ This public repository provides an interactive browser preview running offline o
 
 ## Architecture & Methodology
 
-To address common pitfalls in financial time-series machine learning, the private Python/Keras engineering codebase applies four methodological and security practices:
+The private Python/Keras code applies four practices:
 
 - **Leak-Free Chronological Splitting:** Splits sequences chronologically before scaling (`TrainOnlyMinMaxScaler` fitted strictly on training dates, with zero validation look-ahead).
 - **Exact Indicator Conventions:** Computes `RSI(14)`, `EMA20`, `EMA50`, `MACD(12,26,9)`, and `OBV` deterministically with explicit post-warmup completeness (`1,451` complete rows, `0` post-warmup `NaN`s on `SYNTH-EQ`).
@@ -36,8 +40,8 @@ To address common pitfalls in financial time-series machine learning, the privat
 In the separate private research repository (conducted on real historical equity data, not `SYNTH-EQ`), four Keras LSTM and Attention-LSTM training runs were logged:
 
 - **Primary Finding:** None of the historically logged LSTM or Attention-LSTM checkpoints outperformed the trivial naive persistence baseline (`y[t] = y[t-1]`) on held-out validation.
-- **Retraining Status:** Fresh TensorFlow/Keras retraining under the updated leak-free split and serializable custom attention architecture remains unrun locally.
-- **Public Preview Boundary:** No neural network has been trained on `SYNTH-EQ`, and no live model training or inference executes in the browser preview.
+- **Retraining Status:** Fresh TensorFlow/Keras retraining with the corrected leak-free split and the serializable attention layers has not been run.
+- **Public Preview Boundary:** No neural network has been trained on `SYNTH-EQ`.
 
 ## Exploring the Preview
 
@@ -52,7 +56,7 @@ Open the [live demo](https://erturkeryavuz.github.io/stock-forecasting-demo/) to
 ## Testing & Reproducibility
 
 - **8/8** offline reproducibility, OHLCV-invariant, zero-real-data, safety, and JavaScript syntax checks (`tests/verify_demo.py`).
-- **4/4** checks that names, brands, and images removed from earlier versions do not come back (`tests/test_removed_content.py`).
+- **3/3** link-preview, icon, and preview-image checks (`tests/test_page_metadata.py`).
 - **7/7** tutorial lifecycle, responsive positioning, adaptive viewport chart-fitting, and visibility regression tests (`tests/test_tutorial.py`).
 
 ```bash
@@ -73,6 +77,7 @@ python3 -m http.server 8080 --directory docs
 ## Attribution & Licensing
 
 - All cover artwork (`media/stock-forecasting-readme-hero.png`, `media/stock-forecasting-social-preview.png`) and editable SVG sources (`media/src/`) are original vector graphics authored for this repository using grounded `SYNTH-EQ` metrics, with no third-party logos, photographs, or real market charts.
+- No open-source licence is granted for this repository; all rights reserved.
 - Full provenance and notices:
   - [docs/THIRD-PARTY-NOTICES.md](docs/THIRD-PARTY-NOTICES.md)
   - [https://erturkeryavuz.github.io/stock-forecasting-demo/notices.html](https://erturkeryavuz.github.io/stock-forecasting-demo/notices.html)
